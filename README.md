@@ -1,40 +1,34 @@
-# metaBrain Site
+# metaBrain website
 
-Static marketing website for [metaBrain](https://github.com/OpenCow42/metaBrain),
-an open-source local document memory for AI tools, coding agents, and humans.
+Static homepage for [metaBrain](https://metabrain.eu/) and the
+[MetaBrainExplorer Mac app](https://apps.apple.com/app/id6773046596).
 
-## Preview
+## Preview locally
 
-Open `index.html` directly in a browser, or serve the folder locally:
+Open `index.html` in a browser. To test captions and video seeking over HTTP,
+serve this directory on loopback with a static server that supports byte ranges
+and the `text/vtt` MIME type.
+
+On macOS, WEBrick is one option:
 
 ```sh
-python3 -m http.server 5173
+ruby -rwebrick -e '
+  mime_types = WEBrick::HTTPUtils::DefaultMimeTypes.merge("vtt" => "text/vtt")
+  server = WEBrick::HTTPServer.new(BindAddress: "127.0.0.1", Port: 5173,
+    DocumentRoot: Dir.pwd, MimeTypes: mime_types, FancyIndexing: false)
+  trap("INT") { server.shutdown }
+  server.start
+'
 ```
 
-Then visit `http://127.0.0.1:5173`.
+Open `http://127.0.0.1:5173/`. The demo uses Explorer’s UI fixture screenshots
+and the corresponding terminal example. Its chapter captions are in
+`assets/explorer-demo.vtt`.
 
-## Files
+## Publishing
 
-- `index.html` - page content and semantic structure
-- `styles.css` - responsive visual design
-- `script.js` - install command tabs and copy buttons
-- `assets/metabrain-hero.jpg` - optimized generated hero image
-- `assets/metabrain-hero.png` - original generated hero image
-- `assets/social-card.jpg` - 1200x630 social preview image
-- `assets/favicon.svg` - local favicon
-- `robots.txt` - crawler allow-list
-
-## SEO Deployment Checklist
-
-Before publishing, choose the canonical production URL and update:
-
-- Add `<link rel="canonical" href="https://.../">` to `index.html`
-- Add `<meta property="og:url" content="https://.../">` to `index.html`
-- Use absolute HTTPS URLs for `og:image` and `twitter:image`
-- Add `sitemap.xml` with the canonical absolute URL
-- Add `Sitemap: https://.../sitemap.xml` to `robots.txt`
-
-## Source Notes
-
-Copy and install commands are based on the `metaBrain` repository README and
-daemon autostart documentation as checked locally on 2026-05-31.
+GitHub Pages serves the root of `main`. The canonical site at
+`https://metabrain.eu/` is hosted separately. Publish the same static files
+to both destinations, then verify the homepage, linked assets, and playback
+from each URL. Keep the canonical URL, social preview, robots file, and
+sitemap pointed at `https://metabrain.eu/`.

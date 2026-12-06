@@ -1,0 +1,25 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.000
+Open Search in MetaBrainExplorer and type alpha.
+
+00:00:05.000 --> 00:00:11.000
+The Today note appears at /notes/today.md.
+
+00:00:11.000 --> 00:00:17.000
+Open the result. The note mentions alpha and launch coverage.
+
+00:00:17.000 --> 00:00:22.000
+The reader shows the path, tags, and source property.
+
+00:00:22.000 --> 00:00:28.000
+Open Versions to see the note’s retained revisions.
+
+00:00:28.000 --> 00:00:34.000
+Version 2 is current. Version 1 is still available.
+
+00:00:34.000 --> 00:00:40.000
+In the example workspace, run mb get /notes/today.md --format text.
+
+00:00:40.000 --> 00:00:46.000
+The CLI reads version 2 and returns the same note text.
